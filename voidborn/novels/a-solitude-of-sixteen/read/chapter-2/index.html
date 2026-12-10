@@ -53,6 +53,9 @@ html.light .chapsel { color-scheme: light; }
                 font-size: 2rem; margin: 0 0 0.8rem; }
 .titlepage .a { color: var(--accent); font-size: 1.1rem; letter-spacing: 0.3em;
                 text-transform: uppercase; margin-bottom: 3rem; }
+.titlepage .series a, .titlepage .a a { color: inherit; text-decoration: none; }
+.titlepage .series a:hover, .titlepage .a a:hover { color: var(--fg); text-decoration: underline;
+    text-underline-offset: 0.25em; }
 .titlepage .toc { display: inline-flex; flex-direction: column; gap: 0.5rem;
                   text-align: left; margin-bottom: 2.5rem; }
 .titlepage .toc a { color: var(--muted); text-decoration: none; }
