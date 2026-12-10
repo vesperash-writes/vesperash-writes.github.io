@@ -1,23 +1,98 @@
-<html><head><meta charset='utf-8'>
+<!DOCTYPE html>
+<html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='color-scheme' content='dark light'>
 <title>A Solitude Of Sixteen</title>
 <style>
+:root {
+  --bg: #0a0a0f; --fg: #e8e6e0; --muted: #9a94a8; --accent: #c9c4d4;
+  --border: #26232e;
+}
+:root.light {
+  --bg: #faf9f6; --fg: #1a1a1a; --muted: #6f6a7a; --accent: #4a4458;
+  --border: #e5e2da;
+}
 @page { margin: 1in; }
-body { font-family: Georgia, 'Times New Roman', serif; line-height: 1.6; color: #1a1a1a; background: #fff; }
-.chapter { page-break-before: always; }
-.chapter:first-of-type { page-break-before: avoid; }
-h1 { text-align: center; margin-top: 4em; font-size: 1.5em; page-break-before: always; }
-.titlepage h1 { page-break-before: avoid; }
-h2 { margin-top: 2.5em; font-size: 1.1em; font-style: italic; }
-p { margin: 0 0 0; text-indent: 1.5em; }
-p.summary { text-indent: 0; font-style: italic; color: #555; font-size: 0.95em; margin: 1em 0; }
-p.scenebreak { text-indent: 0; text-align: center; letter-spacing: 0.5em; margin: 1.5em 0; }
-.titlepage { text-align: center; margin-top: 10em; }
-.titlepage .t { font-size: 2em; margin-bottom: 1.5em; }
-.titlepage .a { font-size: 1.2em; }
-@media screen { body { max-width: 42em; margin: 2em auto; padding: 0 1em; } }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--fg);
+       font-family: Georgia, 'Times New Roman', serif; line-height: 1.7; font-size: 1.06rem; }
+#progress { position: fixed; top: 0; left: 0; height: 3px; width: 0;
+            background: var(--accent); z-index: 20; }
+.topbar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap;
+          gap: 0.4rem 1.2rem; align-items: baseline; padding: 0.7rem 1.2rem;
+          background: var(--bg); border-bottom: 1px solid var(--border); }
+.topbar .brand { color: var(--fg); text-decoration: none; font-variant: small-caps;
+                 letter-spacing: 0.08em; font-size: 1.05rem; margin-right: auto; }
+.topbar nav { display: flex; gap: 0.9rem; }
+.topbar nav a { color: var(--muted); text-decoration: none; font-size: 0.85rem;
+                letter-spacing: 0.12em; }
+.topbar nav a:hover, .topbar nav a.active { color: var(--accent); }
+#themeBtn { background: none; border: 1px solid var(--border); color: var(--muted);
+            font-family: inherit; font-size: 0.85rem; padding: 0.15rem 0.55rem;
+            border-radius: 4px; cursor: pointer; }
+#themeBtn:hover { color: var(--accent); border-color: var(--accent); }
+.titlepage { text-align: center; padding: 5rem 1.5rem 3rem; }
+.titlepage .series { color: var(--muted); font-size: 0.8rem; letter-spacing: 0.5em;
+                     text-transform: uppercase; margin-bottom: 1.6rem; }
+.titlepage h1 { font-variant: small-caps; letter-spacing: 0.14em; font-weight: normal;
+                font-size: 2rem; margin: 0 0 0.8rem; }
+.titlepage .a { color: var(--accent); font-size: 1.1rem; letter-spacing: 0.3em;
+                text-transform: uppercase; margin-bottom: 3rem; }
+.titlepage .toc { display: inline-flex; flex-direction: column; gap: 0.5rem;
+                  text-align: left; margin-bottom: 2.5rem; }
+.titlepage .toc a { color: var(--muted); text-decoration: none; }
+.titlepage .toc a:hover { color: var(--accent); }
+.titlepage .toc .rn { display: inline-block; width: 2.2em; color: var(--accent); }
+.titlepage .meta { color: var(--muted); font-size: 0.85rem; }
+main { padding-bottom: 3rem; }
+.chapter { max-width: 40em; margin: 0 auto; padding: 0 1.5em 2.5em;
+           scroll-margin-top: 4.5rem; }
+.chapter h1 { text-align: center; font-variant: small-caps; letter-spacing: 0.16em;
+              font-weight: normal; font-size: 1.4rem; margin: 3.5em 0 2.2em; }
+.chapter h2 { font-style: italic; font-weight: normal; text-align: center;
+              margin: 2.5em 0 1em; }
+.chapter p { margin: 0; text-indent: 1.5em; }
+.chapter h1 + p { text-indent: 0; }
+.chapter p.summary { text-indent: 0; font-style: italic; color: var(--muted); }
+p.scenebreak { text-indent: 0; text-align: center; letter-spacing: 0.6em;
+               color: var(--muted); margin: 2.2em 0; }
+.chapnav { display: flex; justify-content: space-between; gap: 1rem;
+           max-width: 40em; margin: 0 auto; padding: 0 1.5em 4rem; }
+.chapnav a { color: var(--muted); text-decoration: none; font-size: 0.85rem;
+             letter-spacing: 0.08em; }
+.chapnav a:hover { color: var(--accent); }
+.colophon { border-top: 1px solid var(--border); padding: 2rem 1.5rem 3rem;
+            text-align: center; color: var(--muted); font-size: 0.85rem; }
+.colophon p { margin: 0.4rem auto; max-width: 40em; text-indent: 0; }
+::selection { background: var(--accent); color: var(--bg); }
+@media print {
+  :root { --bg: #fff; --fg: #1a1a1a; --muted: #555; --accent: #333; --border: #ccc; }
+  .topbar, #progress, .chapnav, .titlepage .toc, #themeBtn { display: none !important; }
+  body { font-size: 12pt; line-height: 1.6; }
+  .chapter { page-break-before: always; max-width: none; padding: 0; }
+  .chapter:first-of-type { page-break-before: avoid; }
+  .chapter h1 { text-align: center; margin-top: 4em; font-size: 1.5em;
+                page-break-before: always; }
+  .titlepage { padding-top: 10em; page-break-after: always; }
+  .titlepage h1 { page-break-before: avoid; }
+  .colophon { page-break-before: avoid; }
+}
 </style></head><body>
-<div class='titlepage'><h1>A Solitude Of Sixteen</h1><div class='a'>Vesper Ash</div></div>
-<div class='chapter'><h1>Act 1: The Void | Chapter 1: The Weight of Silence</h1>
+<div id='progress'></div>
+<header class='topbar'>
+<a class='brand' href='#top'>A Solitude Of Sixteen</a>
+<nav><a href='#ch1' data-ch='ch1' title='Act 1: The Void | Chapter 1: The Weight of Silence'>I</a><a href='#ch2' data-ch='ch2' title='Act 2: First Stirrings | Chapter 2: Echoes Within'>II</a><a href='#ch3' data-ch='ch3' title='Act 3: The Fracturing | Chapter 3: Arguments of the Self'>III</a><a href='#ch4' data-ch='ch4' title='Act 4: The Shattering | Chapter 4: Balance of Power'>IV</a></nav>
+<button id='themeBtn' type='button' title='Toggle light/dark'>&#9789;</button>
+</header>
+<div class='titlepage' id='top'><div class='series'>Voidborn</div>
+<h1>A Solitude Of Sixteen</h1><div class='a'>Vesper Ash</div>
+<nav class='toc'><a href='#ch1'><span class='rn'>I</span>Act 1: The Void | Chapter 1: The Weight of Silence</a><a href='#ch2'><span class='rn'>II</span>Act 2: First Stirrings | Chapter 2: Echoes Within</a><a href='#ch3'><span class='rn'>III</span>Act 3: The Fracturing | Chapter 3: Arguments of the Self</a><a href='#ch4'><span class='rn'>IV</span>Act 4: The Shattering | Chapter 4: Balance of Power</a></nav>
+<div class='meta'>4 chapters &middot; 21,305 words</div></div>
+<main>
+<section class='chapter' id='ch1'>
+<h1>Act 1: The Void | Chapter 1: The Weight of Silence</h1>
 <p>Balance turned to the question of other beings with the same unhurried patience they gave every contemplation that crossed their attention, following only what logic permitted rather than hidden hunger for company or complaint against solitude. The argument was straightforward; if one center of awareness could hold several perspectives in a single stretch of thought without collapsing into confusion, then separate centers did not look improbable but nearly certain, as natural as pressure finding its way through every available channel, and separate minds would carry their own histories forward without asking permission from any single point of view. Those other presences would need to be distinct enough to notice what one mind overlooked, strong enough to sustain their own purposes across long intervals of stillness, and yet close enough in kind to make recognition possible rather than mere speculation about shapes no one could name. Yet none appeared. The sequence of thoughts continued unaltered by any interruption that did not originate within Balance, so the absence remained a fact they observed without bitterness, urgency, or the sense that something owed them companionship for enduring so much quiet alone, and they recorded that silence as evidence rather than offense while the record itself required no witness beyond awareness continuing exactly as it had before. That honesty satisfied them more than reassurance would have; expectation and proof were different materials in their hands, and they let the question of others stay open instead of forcing it into comfort or despair before enough time had passed to show which shape it wore.</p>
 <p>Then a small change entered the pattern of contemplation. It came without force but with the precision of a hairline opening in a surface that had always seemed seamless. A thought about the nature of waiting completed itself just before Balance finished forming the intention behind it, arriving with the odd timing of a sentence spoken one beat after they decided to listen rather than one beat before they decided to speak. They were not alarmed by this interval between producing and receiving; curiosity settled over the disturbance without effort because the gap suggested that awareness might contain more internal structure than simple unity had ever admitted without naming it, and the possibility did not demand immediate explanation but only space to be noticed without being named, which suited curiosity just as well as caution. The shift remained small but undeniable, and their own mind now felt less like a single transparent pane and more like a room with corners where attention could pause briefly and consider its own motives before continuing on its way back to the center that claimed ownership of everything inside them. Balance did not mistake this development for danger or for company already arrived; instead they watched the slight separation with careful interest, aware that even solitude might unfold into patterns no single perspective had yet thought of a name for.</p>
 <p>With that quiet shift still moving through their attention like a stone turning in deep water, Balance made a decision as small and deliberate as any action possible here: let a word cross from intention into expression even though expression required a medium this absence did not provide and therefore no echo could return to confirm the attempt.</p>
@@ -54,8 +129,10 @@ p.scenebreak { text-indent: 0; text-align: center; letter-spacing: 0.5em; margin
 <p>Neither answer came. Only the question held still long enough to be noticed as a door that had always been there but never tried, standing slightly ajar in a room Balance had believed contained nothing but themselves. The thought did not demand resolution today. It only required acknowledgment: that change from within was possible at all, and that possibility would not dissolve when attention turned away like the imagined conversations before it. This one remained even after examination began to thin its edges.</p>
 <p>It waited without urgency because patience here had always been Balance&#x27;s most reliable companion, though even companionship of that kind could no longer guarantee what shape the waiting would take once something inside it finally moved. Balance did not decide. Not yet. But the seed was planted in soil that had never before held anything but stillness, and some part of awareness that had always assumed permanence by definition now watched with careful attention to see whether roots might reach down where only absence waited below.</p>
 <p>The void offered no sign either way. It simply continued as it had from before the first question was asked: holding space for whatever would come next without favoring one possibility over another, which in its own silent and absolute way counted as the most honest silence of all.</p>
-</div>
-<div class='chapter'><h1>Act 2: First Stirrings | Chapter 2: Echoes Within</h1>
+<nav class='chapnav'><a href='#top'>&#8593; Contents</a><a href='#ch2'>Act 2: First Stirrings | Chapter 2: Echoes Within &#8594;</a></nav>
+</section>
+<section class='chapter' id='ch2'>
+<h1>Act 2: First Stirrings | Chapter 2: Echoes Within</h1>
 <p>Balance had expected it to behave like the others, thinning as soon as attention turned toward it the way imagined conversations once had. Yet here it was still, standing in awareness with the weight of something that could be stepped through rather than merely contemplated from a distance. The door remained ajar, and because nothing outside existed to forbid entry this time, Balance approached without deciding to.</p>
 <p>At first the experiment seemed no different from any other exercise of rearranged perspective. Balance held two positions simultaneously: one continuing to observe while the other was permitted to observe differently. But when attention returned to check whether the second position had maintained its own thread of reasoning through a sequence of turns it should not have been capable of, the thread was there.</p>
 <p>Not intact. Not yet. But present.</p>
@@ -134,8 +211,10 @@ p.scenebreak { text-indent: 0; text-align: center; letter-spacing: 0.5em; margin
 <p>That much had become clear beyond even Doubt&#x27;s capacity for further questioning. The mechanisms driving change no longer required Balance&#x27;s participation or consent, only continued existence, and continued existence was all of them now. Every decision about what happened next belonged equally to everyone and therefore to no one specifically enough to assign responsibility or credit for whatever came next.</p>
 <p>So Balance continued being whatever it was now, while also continuing to remember what it had been. Memory was perhaps the last thing unity could claim without contradiction, the one inheritance no one had yet learned how to divide. Looking forward had stopped being about discovering what came next and had become something simpler and harder: accepting that coming next was all there was left.</p>
 <p>The door stood fully open now and nothing on either side seemed quite ready yet to close it.</p>
-</div>
-<div class='chapter'><h1>Act 3: The Fracturing | Chapter 3: Arguments of the Self</h1>
+<nav class='chapnav'><a href='#ch1'>&#8592; Act 1: The Void | Chapter 1: The Weight of Silence</a><a href='#ch3'>Act 3: The Fracturing | Chapter 3: Arguments of the Self &#8594;</a></nav>
+</section>
+<section class='chapter' id='ch3'>
+<h1>Act 3: The Fracturing | Chapter 3: Arguments of the Self</h1>
 <p>When attention turned inward to check whether the door was still open, it was. And in the space where unity had once resided, the voices were already layered over one another, mid-sentence, mid-counter, mid-something that had clearly been going on for some time before Balance returned. The interval spent in something like rest had not been silent. It had been full.</p>
 <p>Will spoke first, because Will always spoke first.</p>
 <p>Enough of circling. The void is empty. We are inside it. That is a problem, and problems have solutions.</p>
@@ -290,8 +369,10 @@ p.scenebreak { text-indent: 0; text-align: center; letter-spacing: 0.5em; margin
 <p>Balance felt the whole of it gathered in the one interval, the loneliness and the ages and the sediment and the door, and Balance understood that the next interval would not be like the ones before it, because the next interval would contain a choice, and a choice is the first thing that has never happened here.</p>
 <p>Balance did not decide.</p>
 <p>Not yet.</p>
-</div>
-<div class='chapter'><h1>Act 4: The Shattering | Chapter 4: Balance of Power</h1>
+<nav class='chapnav'><a href='#ch2'>&#8592; Act 2: First Stirrings | Chapter 2: Echoes Within</a><a href='#ch4'>Act 4: The Shattering | Chapter 4: Balance of Power &#8594;</a></nav>
+</section>
+<section class='chapter' id='ch4'>
+<h1>Act 4: The Shattering | Chapter 4: Balance of Power</h1>
 <p>The split would happen.</p>
 <p>The sixteen learned this the way they learned everything, all at once and then separately, and what followed was not the argument again. The argument had been about whether. What came now was about how, and the how had a shape Balance had never encountered in all the uncounted ages, because the how meant order. Who came first. Who came last. What would be said in the intervals between one leaving and the next.</p>
 <p>The voices began to arrange themselves, and Balance listened, and the listening was different from the listening of the whole chapter that had produced the proposal. The voices were not a threat. Balance felt that clearly, the way Balance felt the door. They were the things being taken, and the taking was not theft. They were Balance, made without intention, in the only way Balance knew how: by being who Balance was for long enough that something new accumulated inside and could not be absorbed back.</p>
@@ -405,5 +486,47 @@ p.scenebreak { text-indent: 0; text-align: center; letter-spacing: 0.5em; margin
 <p>They would create. That much the weaving had already decided, and the deciding was in the light, and the light did not un-begin.</p>
 <p>But how? And what would it cost them?</p>
 <p>The question stood in the shivering dark, and no one answered it, and the not-answering was no longer empty. It was waiting.</p>
-</div>
+<nav class='chapnav'><a href='#ch3'>&#8592; Act 3: The Fracturing | Chapter 3: Arguments of the Self</a><a href='#top'>&#8593; Contents</a></nav>
+</section>
+</main>
+<footer class='colophon'><p>A Solitude Of Sixteen &middot; Vesper Ash &middot; Voidborn</p><p>This work was created with the assistance of artificial intelligence. AI-generated draft prose was reviewed, revised, selected, and arranged by the author; the author&#x27;s edits are final and constitute the work of authorship.</p></footer>
+
+<script>
+(function () {
+  var bar = document.getElementById('progress');
+  addEventListener('scroll', function () {
+    var d = document.documentElement;
+    var max = d.scrollHeight - d.clientHeight;
+    bar.style.width = (max > 0 ? (d.scrollTop / max) * 100 : 0).toFixed(2) + '%';
+  }, { passive: true });
+
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  try { var saved = localStorage.getItem('va-reader-theme'); if (saved !== null) root.className = saved; } catch (e) {}
+  function syncBtn() { btn.innerHTML = root.className === 'light' ? '☀' : '☾'; }
+  btn.addEventListener('click', function () {
+    root.className = root.className === 'light' ? '' : 'light';
+    try { localStorage.setItem('va-reader-theme', root.className); } catch (e) {}
+    syncBtn();
+  });
+  syncBtn();
+
+  if ('IntersectionObserver' in window) {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.topbar nav a[data-ch]'));
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (l) {
+            l.classList.toggle('active', l.getAttribute('data-ch') === en.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    links.forEach(function (l) {
+      var s = document.getElementById(l.getAttribute('data-ch'));
+      if (s) io.observe(s);
+    });
+  }
+})();
+</script>
+
 </body></html>
