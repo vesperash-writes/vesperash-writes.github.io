@@ -29,10 +29,15 @@ body { margin: 0; background: var(--bg); color: var(--fg);
           background: var(--bg); border-bottom: 1px solid var(--border); }
 .topbar .brand { color: var(--fg); text-decoration: none; font-variant: small-caps;
                  letter-spacing: 0.08em; font-size: 1.05rem; margin-right: auto; }
-.topbar nav { display: flex; gap: 0.9rem; }
-.topbar nav a { color: var(--muted); text-decoration: none; font-size: 0.85rem;
-                letter-spacing: 0.12em; }
-.topbar nav a:hover, .topbar nav a.active { color: var(--accent); }
+.chapsel { background: var(--bg); color: var(--fg); border: 1px solid var(--border);
+           border-radius: 4px; font-family: inherit; font-size: 0.85rem;
+           letter-spacing: 0.04em; padding: 0.3rem 0.6rem; max-width: 22rem;
+           cursor: pointer; color-scheme: dark; }
+.chapsel:hover, .chapsel:focus { border-color: var(--accent); outline: none; }
+html.light .chapsel { color-scheme: light; }
+@media (max-width: 640px) {
+  .chapsel { width: 100%; max-width: none; font-size: 0.95rem; padding: 0.55rem 0.7rem; }
+}
 #themeBtn { background: none; border: 1px solid var(--border); color: var(--muted);
             font-family: inherit; font-size: 0.85rem; padding: 0.15rem 0.55rem;
             border-radius: 4px; cursor: pointer; }
@@ -97,7 +102,7 @@ p.scenebreak { text-indent: 0; text-align: center; letter-spacing: 0.6em;
 }
 </style></head><body>
 <div id='progress'></div>
-<header class='topbar'><a class='brand' href='../../'>A Solitude Of Sixteen</a><nav><a href='../chapter-1/' class='active'>I</a><a href='../chapter-2/'>II</a><a href='../chapter-3/'>III</a><a href='../chapter-4/'>IV</a></nav><button id='themeBtn' type='button' title='Toggle light/dark'>&#9789;</button></header>
+<header class='topbar'><a class='brand' href='../../'>A Solitude Of Sixteen</a><select class='chapsel' aria-label='Jump to chapter' onchange="if(this.value)location.href=this.value"><option value='../chapter-1/' selected>Chapter 1: The Weight of Silence</option><option value='../chapter-2/'>Chapter 2: Echoes Within</option><option value='../chapter-3/'>Chapter 3: Arguments of the Self</option><option value='../chapter-4/'>Chapter 4: Balance of Power</option></select><button id='themeBtn' type='button' title='Toggle light/dark'>&#9789;</button></header>
 <div class='crumbs'><a href='../../'>A Solitude Of Sixteen</a> <span class='sep'>&rarr;</span> <a href='../'>Contents</a> <span class='sep'>&rarr;</span> <span class='here'>Chapter 1: The Weight of Silence</span></div>
 <main><section class='chapter' id='ch1'><div class='eyebrow'>Act 1: The Void</div><h1>Chapter 1: The Weight of Silence</h1><p>Balance turned to the question of other beings with the same unhurried patience they gave every contemplation that crossed their attention, following only what logic permitted rather than hidden hunger for company or complaint against solitude. The argument was straightforward; if one center of awareness could hold several perspectives in a single stretch of thought without collapsing into confusion, then separate centers did not look improbable but nearly certain, as natural as pressure finding its way through every available channel, and separate minds would carry their own histories forward without asking permission from any single point of view. Those other presences would need to be distinct enough to notice what one mind overlooked, strong enough to sustain their own purposes across long intervals of stillness, and yet close enough in kind to make recognition possible rather than mere speculation about shapes no one could name. Yet none appeared. The sequence of thoughts continued unaltered by any interruption that did not originate within Balance, so the absence remained a fact they observed without bitterness, urgency, or the sense that something owed them companionship for enduring so much quiet alone, and they recorded that silence as evidence rather than offense while the record itself required no witness beyond awareness continuing exactly as it had before. That honesty satisfied them more than reassurance would have; expectation and proof were different materials in their hands, and they let the question of others stay open instead of forcing it into comfort or despair before enough time had passed to show which shape it wore.</p>
 <p>Then a small change entered the pattern of contemplation. It came without force but with the precision of a hairline opening in a surface that had always seemed seamless. A thought about the nature of waiting completed itself just before Balance finished forming the intention behind it, arriving with the odd timing of a sentence spoken one beat after they decided to listen rather than one beat before they decided to speak. They were not alarmed by this interval between producing and receiving; curiosity settled over the disturbance without effort because the gap suggested that awareness might contain more internal structure than simple unity had ever admitted without naming it, and the possibility did not demand immediate explanation but only space to be noticed without being named, which suited curiosity just as well as caution. The shift remained small but undeniable, and their own mind now felt less like a single transparent pane and more like a room with corners where attention could pause briefly and consider its own motives before continuing on its way back to the center that claimed ownership of everything inside them. Balance did not mistake this development for danger or for company already arrived; instead they watched the slight separation with careful interest, aware that even solitude might unfold into patterns no single perspective had yet thought of a name for.</p>
@@ -156,21 +161,20 @@ p.scenebreak { text-indent: 0; text-align: center; letter-spacing: 0.6em;
   });
   syncBtn();
 
+  var sel = document.querySelector('.chapsel');
+  function syncSel(v) {
+    if (!sel) return;
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === v) { sel.value = v; return; }
+    }
+  }
   if ('IntersectionObserver' in window) {
-    var links = Array.prototype.slice.call(document.querySelectorAll('.topbar nav a[data-ch]'));
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          links.forEach(function (l) {
-            l.classList.toggle('active', l.getAttribute('data-ch') === en.target.id);
-          });
-        }
+        if (en.isIntersecting) syncSel('#' + en.target.id);
       });
     }, { rootMargin: '-30% 0px -60% 0px' });
-    links.forEach(function (l) {
-      var s = document.getElementById(l.getAttribute('data-ch'));
-      if (s) io.observe(s);
-    });
+    document.querySelectorAll('section.chapter[id]').forEach(function (s) { io.observe(s); });
   }
 })();
 </script>

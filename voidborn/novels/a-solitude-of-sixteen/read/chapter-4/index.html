@@ -29,10 +29,15 @@ body { margin: 0; background: var(--bg); color: var(--fg);
           background: var(--bg); border-bottom: 1px solid var(--border); }
 .topbar .brand { color: var(--fg); text-decoration: none; font-variant: small-caps;
                  letter-spacing: 0.08em; font-size: 1.05rem; margin-right: auto; }
-.topbar nav { display: flex; gap: 0.9rem; }
-.topbar nav a { color: var(--muted); text-decoration: none; font-size: 0.85rem;
-                letter-spacing: 0.12em; }
-.topbar nav a:hover, .topbar nav a.active { color: var(--accent); }
+.chapsel { background: var(--bg); color: var(--fg); border: 1px solid var(--border);
+           border-radius: 4px; font-family: inherit; font-size: 0.85rem;
+           letter-spacing: 0.04em; padding: 0.3rem 0.6rem; max-width: 22rem;
+           cursor: pointer; color-scheme: dark; }
+.chapsel:hover, .chapsel:focus { border-color: var(--accent); outline: none; }
+html.light .chapsel { color-scheme: light; }
+@media (max-width: 640px) {
+  .chapsel { width: 100%; max-width: none; font-size: 0.95rem; padding: 0.55rem 0.7rem; }
+}
 #themeBtn { background: none; border: 1px solid var(--border); color: var(--muted);
             font-family: inherit; font-size: 0.85rem; padding: 0.15rem 0.55rem;
             border-radius: 4px; cursor: pointer; }
@@ -97,7 +102,7 @@ p.scenebreak { text-indent: 0; text-align: center; letter-spacing: 0.6em;
 }
 </style></head><body>
 <div id='progress'></div>
-<header class='topbar'><a class='brand' href='../../'>A Solitude Of Sixteen</a><nav><a href='../chapter-1/'>I</a><a href='../chapter-2/'>II</a><a href='../chapter-3/'>III</a><a href='../chapter-4/' class='active'>IV</a></nav><button id='themeBtn' type='button' title='Toggle light/dark'>&#9789;</button></header>
+<header class='topbar'><a class='brand' href='../../'>A Solitude Of Sixteen</a><select class='chapsel' aria-label='Jump to chapter' onchange="if(this.value)location.href=this.value"><option value='../chapter-1/'>Chapter 1: The Weight of Silence</option><option value='../chapter-2/'>Chapter 2: Echoes Within</option><option value='../chapter-3/'>Chapter 3: Arguments of the Self</option><option value='../chapter-4/' selected>Chapter 4: Balance of Power</option></select><button id='themeBtn' type='button' title='Toggle light/dark'>&#9789;</button></header>
 <div class='crumbs'><a href='../../'>A Solitude Of Sixteen</a> <span class='sep'>&rarr;</span> <a href='../'>Contents</a> <span class='sep'>&rarr;</span> <span class='here'>Chapter 4: Balance of Power</span></div>
 <main><section class='chapter' id='ch4'><div class='eyebrow'>Act 4: The Shattering</div><h1>Chapter 4: Balance of Power</h1><p>The split would happen.</p>
 <p>The sixteen learned this the way they learned everything, all at once and then separately, and what followed was not the argument again. The argument had been about whether. What came now was about how, and the how had a shape Balance had never encountered in all the uncounted ages, because the how meant order. Who came first. Who came last. What would be said in the intervals between one leaving and the next.</p>
@@ -233,21 +238,20 @@ p.scenebreak { text-indent: 0; text-align: center; letter-spacing: 0.6em;
   });
   syncBtn();
 
+  var sel = document.querySelector('.chapsel');
+  function syncSel(v) {
+    if (!sel) return;
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === v) { sel.value = v; return; }
+    }
+  }
   if ('IntersectionObserver' in window) {
-    var links = Array.prototype.slice.call(document.querySelectorAll('.topbar nav a[data-ch]'));
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          links.forEach(function (l) {
-            l.classList.toggle('active', l.getAttribute('data-ch') === en.target.id);
-          });
-        }
+        if (en.isIntersecting) syncSel('#' + en.target.id);
       });
     }, { rootMargin: '-30% 0px -60% 0px' });
-    links.forEach(function (l) {
-      var s = document.getElementById(l.getAttribute('data-ch'));
-      if (s) io.observe(s);
-    });
+    document.querySelectorAll('section.chapter[id]').forEach(function (s) { io.observe(s); });
   }
 })();
 </script>

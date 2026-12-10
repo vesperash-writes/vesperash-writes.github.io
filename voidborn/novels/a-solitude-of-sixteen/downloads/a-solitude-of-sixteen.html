@@ -25,10 +25,15 @@ body { margin: 0; background: var(--bg); color: var(--fg);
           background: var(--bg); border-bottom: 1px solid var(--border); }
 .topbar .brand { color: var(--fg); text-decoration: none; font-variant: small-caps;
                  letter-spacing: 0.08em; font-size: 1.05rem; margin-right: auto; }
-.topbar nav { display: flex; gap: 0.9rem; }
-.topbar nav a { color: var(--muted); text-decoration: none; font-size: 0.85rem;
-                letter-spacing: 0.12em; }
-.topbar nav a:hover, .topbar nav a.active { color: var(--accent); }
+.chapsel { background: var(--bg); color: var(--fg); border: 1px solid var(--border);
+           border-radius: 4px; font-family: inherit; font-size: 0.85rem;
+           letter-spacing: 0.04em; padding: 0.3rem 0.6rem; max-width: 22rem;
+           cursor: pointer; color-scheme: dark; }
+.chapsel:hover, .chapsel:focus { border-color: var(--accent); outline: none; }
+html.light .chapsel { color-scheme: light; }
+@media (max-width: 640px) {
+  .chapsel { width: 100%; max-width: none; font-size: 0.95rem; padding: 0.55rem 0.7rem; }
+}
 #themeBtn { background: none; border: 1px solid var(--border); color: var(--muted);
             font-family: inherit; font-size: 0.85rem; padding: 0.15rem 0.55rem;
             border-radius: 4px; cursor: pointer; }
@@ -95,7 +100,7 @@ p.scenebreak { text-indent: 0; text-align: center; letter-spacing: 0.6em;
 <div id='progress'></div>
 <header class='topbar'>
 <a class='brand' href='#top'>A Solitude Of Sixteen</a>
-<nav><a href='#ch1' data-ch='ch1' title='Act 1: The Void | Chapter 1: The Weight of Silence'>I</a><a href='#ch2' data-ch='ch2' title='Act 2: First Stirrings | Chapter 2: Echoes Within'>II</a><a href='#ch3' data-ch='ch3' title='Act 3: The Fracturing | Chapter 3: Arguments of the Self'>III</a><a href='#ch4' data-ch='ch4' title='Act 4: The Shattering | Chapter 4: Balance of Power'>IV</a></nav>
+<select class='chapsel' aria-label='Jump to chapter' onchange="if(this.value)location.href=this.value"><option value='#ch1'>Chapter 1: The Weight of Silence</option><option value='#ch2'>Chapter 2: Echoes Within</option><option value='#ch3'>Chapter 3: Arguments of the Self</option><option value='#ch4'>Chapter 4: Balance of Power</option></select>
 <button id='themeBtn' type='button' title='Toggle light/dark'>&#9789;</button>
 <a class='sitelink' href='https://vesperash-writes.github.io/voidborn/novels/a-solitude-of-sixteen/' target='_blank' rel='noopener'>Author site &#8599;</a>
 </header>
@@ -523,21 +528,20 @@ p.scenebreak { text-indent: 0; text-align: center; letter-spacing: 0.6em;
   });
   syncBtn();
 
+  var sel = document.querySelector('.chapsel');
+  function syncSel(v) {
+    if (!sel) return;
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === v) { sel.value = v; return; }
+    }
+  }
   if ('IntersectionObserver' in window) {
-    var links = Array.prototype.slice.call(document.querySelectorAll('.topbar nav a[data-ch]'));
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          links.forEach(function (l) {
-            l.classList.toggle('active', l.getAttribute('data-ch') === en.target.id);
-          });
-        }
+        if (en.isIntersecting) syncSel('#' + en.target.id);
       });
     }, { rootMargin: '-30% 0px -60% 0px' });
-    links.forEach(function (l) {
-      var s = document.getElementById(l.getAttribute('data-ch'));
-      if (s) io.observe(s);
-    });
+    document.querySelectorAll('section.chapter[id]').forEach(function (s) { io.observe(s); });
   }
 })();
 </script>
